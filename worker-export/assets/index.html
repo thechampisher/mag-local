@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Portal İçerikleri</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="catalogLoader">
+  <div class="loader-content">
+    <div class="loader-brand">PORTAL İÇERİKLERİ</div>
+    <div class="loader-title startup-message">İYİ SEYİRLER</div>
+    <div class="loader-subtitle" id="loaderMessage">İçerikler hazırlanıyor...</div>
+    <div id="loaderError"></div>
+    <button id="loaderRetry" class="gold-button" style="display:none">TEKRAR DENE</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topline">
+    <div>
+      
+      <div class="brand">PORTAL İÇERİKLERİ</div>
+    </div>
+  </div>
+  <div class="top-controls">
+    <nav class="content-nav">
+      <button type="button" data-view="home" class="active">FİLMLER</button>
+      <button type="button" data-view="series">DİZİLER</button>
+    </nav>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Film ve dizi ara...">
+    </div>
+  </div>
+  <div id="searchProgress" aria-hidden="true"></div>
+</header>
+
+  <section id="playerBox" class="player-box">
+    <div class="player-title">
+      <strong id="playingName"></strong>
+      <button id="closePlayer" class="close-button">KAPAT</button>
+    </div>
+    <div id="playerPrompt" class="player-prompt">
+      <div class="prompt-light"></div>
+      <div class="prompt-icon">▶</div>
+      <div class="prompt-text">FİLM VEYA DİZİ SEÇ</div>
+      <div class="prompt-subtitle">Keyifli seyirler</div>
+    </div>
+    <video id="video" playsinline webkit-playsinline></video>
+  </section>
+
+<main>
+  <section id="searchResults" style="display:none"></section>
+  <section id="homeView">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">SİNEMA</div>
+        <h1>Filmler</h1>
+        <p id="status"></p>
+      </div>
+    </div>
+    <div id="shelves"></div>
+  </section>
+
+  <section id="categoryView" style="display:none">
+    <div class="category-heading">
+      <button id="backHome" class="back-button">‹ GERİ</button>
+      <h1 id="categoryTitle"></h1>
+    </div>
+    <div id="categoryItems" class="movie-grid"></div>
+  </section>
+
+  <section id="seriesView" style="display:none">
+    <div class="category-heading">
+      <button id="seriesBack" class="back-button">‹ GERİ</button>
+      <h1 id="seriesHeading">Diziler</h1>
+    </div>
+    <p id="seriesStatus" class="series-status"></p>
+    <div id="seriesItems"></div>
+  </section>
+
+
+
+</main>
+
+
+
+
+
+<script src="/app.js"></script>
+</body>
+</html>

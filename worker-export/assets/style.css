@@ -1,0 +1,2982 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --black: #090909;
+  --surface: #151515;
+  --gold: #d6ad55;
+  --gold-light: #f0d48b;
+  --muted: #aaa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 13px 4%;
+  background: rgba(9,9,9,.97);
+  border-bottom: 1px solid rgba(214,173,85,.25);
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.gold-mark {
+  width: 42px;
+  height: 4px;
+  margin-bottom: 7px;
+  border-radius: 5px;
+  background: linear-gradient(90deg,#a77c2e,#ffe6a0);
+}
+
+.brand {
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.refresh-button,
+.back-button,
+.gold-button {
+  padding: 10px 15px;
+  color: #090909;
+  background: var(--gold);
+  border: 0;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.filters input {
+  width: 100%;
+  padding: 12px;
+  color: white;
+  background: #1b1b1b;
+  border: 1px solid #383838;
+  border-radius: 5px;
+  outline: none;
+}
+
+.filters input:focus {
+  border-color: var(--gold);
+}
+
+main {
+  padding: 20px 3%;
+  max-width: 1800px;
+  margin: auto;
+}
+
+.section-head {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 7px 0;
+  font-size: 25px;
+}
+
+#status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.shelf {
+  margin-bottom: 30px;
+}
+
+.shelf-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.shelf-heading h2 {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.shelf-arrow {
+  color: var(--gold);
+  font-size: 27px;
+  line-height: 1;
+}
+
+.shelf-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 1px 13px;
+  scroll-snap-type: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) #191919;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shelf-row .movie-card {
+  flex: 0 0 112px;
+  scroll-snap-align: none;
+}
+
+.movie-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid #292929;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.movie-card:active {
+  border-color: var(--gold);
+  transform: scale(.98);
+}
+
+.poster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--gold);
+  background:
+    radial-gradient(ellipse at center,rgba(214,173,85,.15),transparent 65%),
+    #17140f;
+  font-size: 25px;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-name {
+  padding: 7px 6px 2px;
+  color: #eee;
+  font-size: 10px;
+  line-height: 1.35;
+  font-weight: 700;
+  min-height: 34px;
+  overflow: hidden;
+}
+
+.movie-year {
+  padding: 0 6px 7px;
+  color: var(--gold);
+  font-size: 9px;
+}
+
+.category-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.category-heading h1 {
+  color: var(--gold-light);
+  font-size: 19px;
+}
+
+.back-button {
+  flex-shrink: 0;
+  padding: 9px 12px;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 9px;
+}
+
+.movie-grid .movie-name {
+  font-size: 10px;
+}
+
+.movie-grid .movie-card {
+  width: 100%;
+}
+
+.player-box {
+  display: none;
+  margin-top: 25px;
+  padding: 12px;
+  background: #111;
+  border: 1px solid rgba(214,173,85,.3);
+  border-radius: 7px;
+}
+
+.player-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+.close-button {
+  padding: 9px 12px;
+  color: white;
+  background: #292929;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+
+video {
+  width: 100%;
+  max-height: 70vh;
+  display: block;
+  background: black;
+}
+
+.empty {
+  grid-column: 1/-1;
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+#catalogLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at center,rgba(214,173,85,.1),transparent 60%),
+    #090909;
+}
+
+.loader-content {
+  width: min(440px,100%);
+  text-align: center;
+}
+
+.loader-brand {
+  margin-bottom: 35px;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.loader-title {
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.loader-subtitle {
+  margin-bottom: 22px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.loader-track {
+  height: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(214,173,85,.5);
+  border-radius: 20px;
+  background: #242018;
+}
+
+#loaderFill {
+  width: 0;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#9e7627,#d6ad55,#ffe6a0);
+  box-shadow: 0 0 18px rgba(240,212,139,.55);
+  transition: width .25s ease;
+}
+
+.loader-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.loader-stats strong {
+  color: var(--gold-light);
+  font-size: 24px;
+}
+
+#loaderError {
+  margin-top: 15px;
+  color: #ff7777;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+#loaderRetry {
+  margin-top: 15px;
+}
+
+@media (min-width: 700px) {
+  .shelf-row .movie-card {
+    flex-basis: 145px;
+  }
+
+  .movie-grid {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .movie-grid {
+    gap: 6px;
+  }
+
+  .movie-name {
+    font-size: 9px;
+  }
+}
+
+
+/* Poster üzerinde kayan ışık */
+.poster.poster-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-20deg);
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255,255,255,.04) 38%,
+    rgba(255,235,180,.42) 50%,
+    rgba(255,255,255,.08) 62%,
+    transparent 75%
+  );
+  animation: posterLightSweep 1.35s ease-in-out infinite;
+}
+
+@keyframes posterLightSweep {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  100% { transform: translateX(130%) skewX(-20deg); }
+}
+
+/* Açılış ekranı gösterilmez; katalog arka planda yüklenir */
+
+
+
+/* ÜSTTE SABİT OYNATICI */
+.player-box {
+  display: block !important;
+  position: sticky;
+  top: 112px;
+  z-index: 40;
+  margin: 0 auto 18px;
+  width: 94%;
+  max-width: 1680px;
+  padding: 10px;
+  background: #100e09;
+  border: 1px solid rgba(214,173,85,.65);
+  border-radius: 9px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.65);
+}
+
+.player-title {
+  display: none;
+}
+
+.player-box.is-playing .player-title {
+  display: flex;
+}
+
+.player-box video {
+  display: none;
+}
+
+.player-box.is-playing video {
+  display: block;
+}
+
+.player-prompt {
+  min-height: 112px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: linear-gradient(110deg,#17130b,#29200e,#17130b);
+  border-radius: 6px;
+}
+
+.player-box.is-playing .player-prompt {
+  display: none;
+}
+
+.prompt-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(255,215,130,.08) 35%,
+    rgba(255,220,140,.3) 50%,
+    rgba(255,215,130,.08) 65%,
+    transparent 85%
+  );
+  background-size: 220% 100%;
+  animation: promptGoldSweep 3s linear infinite;
+}
+
+.prompt-icon {
+  position: relative;
+  color: #f5d78e;
+  font-size: 23px;
+  text-shadow: 0 0 12px rgba(240,190,75,.8);
+  animation: promptPulse 1.8s ease-in-out infinite;
+}
+
+.prompt-text {
+  position: relative;
+  color: #f2d184;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(214,173,85,.55);
+  animation: promptPulse 2s ease-in-out infinite;
+}
+
+.prompt-subtitle {
+  position: relative;
+  color: #b99a5b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@keyframes promptGoldSweep {
+  from { background-position: 110% 0; }
+  to { background-position: -110% 0; }
+}
+
+@keyframes promptPulse {
+  0%,100% { opacity: .72; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt-light, .prompt-icon, .prompt-text {
+    animation: none;
+  }
+}
+
+
+/* BOŞ GRİ POSTERLER */
+.skeleton-card {
+  pointer-events: none;
+  border-color: #303030;
+  background: #171717;
+}
+
+.skeleton-poster {
+  background: #252525 !important;
+  color: transparent !important;
+}
+
+.skeleton-poster::after,
+.poster.poster-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    110deg,
+    transparent 0 38px,
+    rgba(255,255,255,.035) 43px,
+    rgba(255,255,255,.16) 50px,
+    rgba(255,255,255,.035) 57px,
+    transparent 62px 100px
+  );
+  background-size: 100px 100%;
+  background-repeat: repeat;
+  animation: posterSeamlessSweep 1.6s linear infinite;
+}
+
+@keyframes posterSeamlessSweep {
+  from { background-position: 0 0; }
+  to { background-position: 100px 0; }
+}
+
+.skeleton-name,
+.skeleton-year {
+  height: 8px;
+  margin: 8px 6px 5px;
+  border-radius: 4px;
+  background: #303030;
+}
+
+.skeleton-year {
+  width: 35%;
+  height: 6px;
+  margin-top: 7px;
+  margin-bottom: 9px;
+  background: #292929;
+}
+
+.skeleton-heading-line {
+  width: 105px;
+  height: 13px;
+  border-radius: 4px;
+  background: #303030;
+}
+
+.skeleton-shelf .shelf-heading {
+  pointer-events: none;
+}
+
+/* KESİNTİSİZ ALTIN IŞIK */
+.prompt-light {
+  background-image: repeating-linear-gradient(
+    110deg,
+    transparent 0 45px,
+    rgba(255,215,130,.08) 52px,
+    rgba(255,220,140,.34) 60px,
+    rgba(255,215,130,.08) 68px,
+    transparent 75px 240px
+  ) !important;
+  background-size: 240px 100% !important;
+  background-repeat: repeat !important;
+  animation: promptGoldSeamless 2.2s linear infinite !important;
+}
+
+@keyframes promptGoldSeamless {
+  from { background-position: 0 0; }
+  to { background-position: 240px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-poster::after,
+  .poster.poster-loading::after,
+  .prompt-light {
+    animation: none !important;
+  }
+}
+
+
+/* PORTAL ICERIKLERI - yeni oynatici arayuzu */
+.topbar .brand,
+.loader-brand {
+  font-weight: 600 !important;
+  letter-spacing: 2px;
+}
+
+.player-prompt {
+  position: relative;
+  overflow: hidden;
+}
+
+.player-prompt .prompt-text {
+  font-weight: 400 !important;
+  letter-spacing: 2px;
+}
+
+.player-prompt .prompt-subtitle {
+  font-weight: 400 !important;
+}
+
+
+
+
+
+.player-box.is-playing video {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  background: #000 !important;
+  outline: none !important;
+}
+
+.player-box.is-playing .player-prompt {
+  display: none !important;
+}
+
+.player-box.is-playing .player-title {
+  display: flex !important;
+  position: absolute !important;
+  z-index: 5 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: max(18px, env(safe-area-inset-top)) 20px 18px !important;
+  background: linear-gradient(to bottom, rgba(0,0,0,.82), transparent) !important;
+  color: #fff !important;
+  border: 0 !important;
+  transition: opacity .25s ease !important;
+}
+
+.player-box.is-playing .player-title strong {
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 5px #000 !important;
+}
+
+.player-box.is-playing .close-button {
+  display: block !important;
+  color: #fff !important;
+  background: rgba(30,30,30,.75) !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 50% !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+}
+
+.player-box.is-playing .close-button::after {
+  content: "✕";
+  font-size: 19px;
+}
+
+#playerControls {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 42px 18px max(22px, env(safe-area-inset-bottom));
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,.88), transparent);
+  opacity: 1;
+  transition: opacity .25s ease;
+}
+
+.player-controls-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.player-controls-bottom button {
+  flex: 0 0 auto;
+  min-width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.14);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#togglePlayback {
+  font-size: 20px;
+}
+
+#timeCurrent,
+#timeDuration {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #eee;
+}
+
+#seekBar {
+  flex: 1 1 auto;
+  min-width: 30px;
+  height: 4px;
+  margin: 0;
+  accent-color: #d6ad55;
+  cursor: pointer;
+}
+
+.player-box.controls-hidden #playerControls,
+.player-box.controls-hidden .player-title {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 600px) {
+  .player-controls-bottom {
+    gap: 8px;
+  }
+
+  .player-controls-bottom button {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  #timeCurrent,
+  #timeDuration {
+    font-size: 10px;
+  }
+}
+
+
+/* İnceltilmiş seçim ve arama alanları */
+.player-prompt {
+  
+  
+  padding: 10px 12px !important;
+  margin: 8px 0 12px !important;
+  background: rgba(255,255,255,.025) !important;
+  border: 1px solid rgba(214,173,85,.12) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.player-prompt .prompt-icon {
+  font-size: 15px !important;
+  margin-bottom: 2px !important;
+}
+
+.player-prompt .prompt-text {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  font-weight: 400 !important;
+  letter-spacing: 1.5px !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+.player-prompt .prompt-subtitle {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  margin-top: 2px !important;
+  opacity: .55 !important;
+}
+
+/* Işık animasyonunun eski hareketini koru; tam genişlikte sabitleme. */
+.player-prompt .prompt-light {
+  width: auto !important;
+  height: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  border-radius: initial !important;
+}
+
+#search {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  border-width: 1px !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+/* Oynatıcı kapalıyken kontroller kesinlikle görünmesin. */
+#playerControls {
+  display: none !important;
+}
+
+.player-box.is-playing #playerControls {
+  display: block !important;
+}
+
+.player-box:not(.is-playing) .player-title {
+  display: none !important;
+}
+
+/* Kapatılmış oynatıcıdan kalan katmanları engelle. */
+.player-box:not(.is-playing) {
+  z-index: auto !important;
+}
+
+/* Film veya dizi seçimi - ince görünüm */
+#playerPrompt.player-prompt {
+  
+  
+  
+  box-sizing: border-box !important;
+  padding: 0 12px !important;
+  margin: 6px 0 8px !important;
+  border: 1px solid rgba(214,173,85,.18) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  background: rgba(255,255,255,.015) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+#playerPrompt .prompt-icon {
+  font-size: 13px !important;
+  margin: 0 !important;
+}
+
+#playerPrompt .prompt-text {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+  letter-spacing: 1px !important;
+  margin: 0 !important;
+}
+
+#playerPrompt .prompt-subtitle {
+  display: none !important;
+}
+
+#playerPrompt .prompt-light {
+  pointer-events: none !important;
+}
+
+/* Film veya dizi seçimi: ince çerçeve ve poster tarzı altın ışık */
+#playerPrompt.player-prompt {
+  position: relative !important;
+  
+  
+  
+  box-sizing: border-box !important;
+  padding: 0 10px !important;
+  margin: 6px 0 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: row !important;
+  gap: 7px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(214,173,85,.16) !important;
+  border-radius: 4px !important;
+  background: rgba(255,255,255,.012) !important;
+  box-shadow: none !important;
+}
+
+#playerPrompt .prompt-icon {
+  font-size: 11px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  z-index: 2 !important;
+}
+
+#playerPrompt .prompt-text {
+  position: relative !important;
+  z-index: 2 !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+  letter-spacing: 1px !important;
+  margin: 0 !important;
+  color: #eee !important;
+  opacity: 1 !important;
+  animation: none !important;
+  text-shadow: none !important;
+}
+
+#playerPrompt .prompt-subtitle,
+#playerPrompt .prompt-light {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Yanıp sönme değil, posterlerdeki gibi hareket eden altın ışık */
+#playerPrompt::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: -55%;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(212,164,65,.04) 25%,
+    rgba(235,190,91,.28) 48%,
+    rgba(255,220,145,.72) 50%,
+    rgba(235,190,91,.28) 52%,
+    rgba(212,164,65,.04) 75%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  animation: portalGoldSweep 3.2s ease-in-out infinite;
+}
+
+@keyframes portalGoldSweep {
+  0% {
+    left: -55%;
+  }
+  65%, 100% {
+    left: 115%;
+  }
+}
+
+
+/* Yalnızca film/dizi seçim alanını incelt */
+#playerBox:not(.is-playing) {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#playerBox:not(.is-playing) #playerPrompt {
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-width: 1px !important;
+  border-radius: 3px !important;
+}
+
+/* Yazı boyutunu ve mevcut animasyonu koru */
+#playerBox:not(.is-playing) #playerPrompt .prompt-text {
+  font-size: 14px !important;
+  line-height: 18px !important;
+}
+
+/* Mevcut altın ışık animasyonuna dokunma */
+
+
+/* Mobil ekranda tam sayfa görünümü */
+html {
+  width: 100%;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Player kontrolleri: mobil güvenli alan ve taşma koruması */
+.player-box.is-playing {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.player-box.is-playing #playerControls {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 28px 12px calc(14px + env(safe-area-inset-bottom)) !important;
+}
+
+.player-box.is-playing .player-controls-bottom {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+
+.player-box.is-playing #seekBar {
+  flex: 1 1 100% !important;
+  order: 5 !important;
+  min-width: 100% !important;
+  height: 24px !important;
+  margin: 0 !important;
+}
+
+.player-box.is-playing #timeCurrent {
+  margin-left: auto !important;
+}
+
+.player-box.is-playing #timeDuration {
+  margin-right: 4px !important;
+}
+
+/* UYGULAMA GENELİ: METİN SEÇME VE KOPYALAMAYI KAPAT */
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+input, textarea {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* OYNATICI AÇILIŞ ANİMASYONU */
+@keyframes playerOpenSmooth {
+  from {
+    opacity: 0;
+    transform: scale(.94);
+    filter: brightness(.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.player-box.is-playing {
+  animation: none !important;
+  transform-origin: center center !important;
+  will-change: opacity, transform !important;
+}
+
+/* KAPANIŞTA YUMUŞAK GEÇİŞ */
+.player-box:not(.is-playing) {
+  animation: none !important;
+  will-change: auto !important;
+}
+
+
+/* Oynatıcı animasyonu JavaScript Web Animations API tarafından yönetilir. */
+#playerBox.is-playing {
+  animation: none !important;
+  transform-origin: center center !important;
+  backface-visibility: hidden;
+}
+
+
+/* ÜST NAV */
+.content-nav {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+.content-nav button {
+  flex: 1;
+  min-height: 38px;
+  color: #c9b47e;
+  background: #171717;
+  border: 1px solid rgba(214,173,85,.35);
+  border-radius: 6px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .2s ease;
+}
+.content-nav button.active {
+  color: #090909;
+  background: linear-gradient(110deg,#b88a37,#f0d48b);
+  border-color: #f0d48b;
+}
+.content-nav button:active {
+  transform: scale(.97);
+}
+
+/* AÇILIŞ */
+
+.startup-message {
+  color: var(--gold-light);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  animation: startupPulse 2.5s ease-in-out infinite;
+  text-shadow: 0 0 18px rgba(214,173,85,.35);
+}
+@keyframes startupPulse {
+  0%,100% { opacity: .58; transform: scale(.985); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* DİZİ SEZON/BÖLÜM */
+.series-status {
+  color: var(--muted);
+  font-size: 11px;
+}
+.series-season-grid,
+.series-episode-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.series-season-card,
+.series-episode-card {
+  min-height: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px;
+  text-align: left;
+  color: #f4e3b8;
+  background: linear-gradient(145deg,#201b12,#111);
+  border: 1px solid rgba(214,173,85,.38);
+  border-radius: 7px;
+  animation: catalogEnter .25s ease both;
+}
+.series-season-card strong,
+.series-episode-card strong {
+  font-size: 14px;
+}
+.series-season-card span,
+.series-episode-card span {
+  color: #aaa;
+  font-size: 10px;
+}
+.series-season-card:active,
+.series-episode-card:active {
+  transform: scale(.97);
+  border-color: var(--gold-light);
+}
+#seriesItems .shelf {
+  margin-bottom: 26px;
+}
+#seriesItems .movie-grid {
+  margin-top: 12px;
+}
+@keyframes catalogEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 380px) {
+  .series-season-grid,
+  .series-episode-grid {
+    gap: 7px;
+  }
+}
+
+
+/* Açılış ekranı: JavaScript görünürlüğü kontrol eder */
+#catalogLoader {
+  display: flex;
+}
+
+
+/* Tam ekran sayfa geçişi */
+html.site-fullscreen body {
+  animation: siteFullscreenReveal .28s ease-out both;
+}
+
+@keyframes siteFullscreenReveal {
+  from {
+    opacity: .72;
+    transform: scale(.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.site-fullscreen {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+html.site-fullscreen body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+
+/* Oynatıcı açıkken arka plan sayfası kilitli. */
+html.player-page-locked,
+html.player-page-locked body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+}
+
+
+
+#playerBox.is-playing #playerPrompt,
+#playerBox.is-playing .player-prompt {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+
+/* YENİ OYNATICI DÜZENİ */
+#playerBox:not(.is-playing) {
+  display: none !important;
+}
+
+#playerBox.is-playing {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  z-index: 99999 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border-radius: 0 0 10px 10px !important;
+  box-sizing: border-box !important;
+}
+
+#playerBox.is-playing video {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 58vw !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  background: #000 !important;
+}
+
+#playerBox.is-playing .player-title {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  padding: 5px 10px !important;
+  gap: 8px !important;
+  background: #101010 !important;
+  z-index: 5 !important;
+}
+
+#playerBox.is-playing .player-title strong {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#playerBox.is-playing .close-button {
+  display: inline-flex !important;
+  position: static !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.player-icon-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 7px !important;
+  color: #f0d48b !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  flex: 0 0 auto !important;
+}
+
+.player-icon-button svg {
+  width: 23px !important;
+  height: 23px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.player-icon-button:active {
+  background: rgba(240,212,139,.15) !important;
+}
+
+.player-fullscreen-back {
+  display: none !important;
+}
+
+#playerBox.player-is-fullscreen .player-fullscreen-back {
+  display: inline-flex !important;
+}
+
+#playerBox.player-is-fullscreen #playerFullscreen,
+#playerBox.player-is-fullscreen #closePlayer {
+  display: none !important;
+}
+
+#playerBox:fullscreen,
+#playerBox:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+#playerBox:fullscreen video,
+#playerBox:-webkit-full-screen video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  flex: 1 1 auto !important;
+}
+
+#playerBox:fullscreen .player-title,
+#playerBox:-webkit-full-screen .player-title {
+  position: absolute !important;
+  top: env(safe-area-inset-top, 0px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 30 !important;
+  background: linear-gradient(#000b, transparent) !important;
+}
+
+#playerBox:fullscreen #playerControls,
+#playerBox:-webkit-full-screen #playerControls {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 30 !important;
+  background: linear-gradient(transparent, #000d) !important;
+}
+
+#playerSeekNotice {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  z-index: 40 !important;
+  transform: translate(-50%, -50%) scale(.92) !important;
+  padding: 13px 20px !important;
+  color: #fff !important;
+  background: rgba(0,0,0,.72) !important;
+  border-radius: 30px !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .12s ease, transform .12s ease !important;
+}
+
+#playerSeekNotice.visible {
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+html.player-page-locked,
+html.player-page-locked body {
+  overflow: auto !important;
+  touch-action: auto !important;
+}
+
+/* OYNATICI BOYUTU - 16:9 KESİN DÜZEN */
+#playerBox.is-playing {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+#playerBox.is-playing video {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 100% !important;
+  min-height: 56.25vw !important;
+  max-height: 60vh !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  background: #000 !important;
+  flex: none !important;
+}
+
+#playerBox.is-playing .player-title {
+  min-height: 44px !important;
+}
+
+#playerBox:not(.is-playing) {
+  display: none !important;
+}
+
+
+/* YOUTUBE TARZI SABİT OYNATICI */
+#playerBox:not(.is-playing) { display:none !important; }
+
+#playerBox.is-playing {
+  position: sticky !important;
+  top: 0 !important;
+  inset-inline: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto 12px !important;
+  z-index: 9999 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border-radius: 0 0 9px 9px !important;
+  transform: none !important;
+}
+
+#playerBox.is-playing video {
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:56.25vw !important;
+  aspect-ratio:16/9 !important;
+  object-fit:contain !important;
+  background:#000 !important;
+}
+
+#playerBox.is-playing .player-title {
+  display:flex !important;
+  align-items:center !important;
+  min-height:38px !important;
+  padding:3px 9px !important;
+  position:relative !important;
+  background:#101010 !important;
+}
+
+#playerBox.is-playing .player-title strong {
+  flex:1 !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  white-space:nowrap !important;
+}
+
+#playerBox.is-playing #playerControls {
+  display:block !important;
+  position:absolute !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  z-index:20 !important;
+  padding:24px 9px 7px !important;
+  background:linear-gradient(transparent,rgba(0,0,0,.94)) !important;
+  opacity:1 !important;
+  transition:opacity .2s ease !important;
+}
+
+#playerBox.is-playing.controls-hidden #playerControls {
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+#playerBox.is-playing .player-controls-bottom {
+  display:flex !important;
+  align-items:center !important;
+  gap:7px !important;
+  width:100% !important;
+  flex-wrap:nowrap !important;
+}
+
+#playerBox.is-playing .player-controls-bottom button,
+#playerBox.is-playing .player-seek-choices button {
+  color:#f0d48b !important;
+  background:rgba(15,15,15,.82) !important;
+  border:0 !important;
+  border-radius:20px !important;
+  min-width:34px !important;
+  min-height:32px !important;
+  padding:5px 8px !important;
+  font-weight:700 !important;
+}
+
+#playerBox.is-playing #seekBar {
+  flex:1 1 auto !important;
+  min-width:20px !important;
+  height:20px !important;
+}
+
+#playerBox.is-playing #timeCurrent,
+#playerBox.is-playing #timeDuration {
+  color:white !important;
+  font-size:10px !important;
+  white-space:nowrap !important;
+}
+
+#playerBox.is-playing .player-icon-button {
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  padding:7px !important;
+  color:#f0d48b !important;
+  background:transparent !important;
+  border:0 !important;
+}
+
+#playerFullscreen svg,
+#playerFullscreenBack svg {
+  width:23px !important;
+  height:23px !important;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:2 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+
+.player-seek-choices {
+  display:flex !important;
+  justify-content:center !important;
+  gap:5px !important;
+  margin-top:5px !important;
+}
+
+.player-seek-choices button {
+  flex:1 !important;
+  font-size:11px !important;
+  min-width:0 !important;
+}
+
+.player-fullscreen-back { display:none !important; }
+
+#playerBox.player-is-fullscreen .player-fullscreen-back {
+  display:inline-flex !important;
+}
+
+#playerBox.player-is-fullscreen #closePlayer {
+  display:none !important;
+}
+
+#playerBox:fullscreen,
+#playerBox:-webkit-full-screen {
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-width:none !important;
+  max-height:none !important;
+  margin:0 !important;
+  border-radius:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  background:#000 !important;
+  z-index:2147483647 !important;
+  animation:playerLandscapeIn .28s ease-out both !important;
+}
+
+#playerBox:fullscreen video,
+#playerBox:-webkit-full-screen video {
+  width:100% !important;
+  height:100% !important;
+  max-height:100% !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  flex:1 1 auto !important;
+}
+
+#playerBox:fullscreen .player-title,
+#playerBox:-webkit-full-screen .player-title {
+  position:absolute !important;
+  top:env(safe-area-inset-top,0px) !important;
+  left:0 !important;
+  right:0 !important;
+  z-index:30 !important;
+  background:linear-gradient(#000b,transparent) !important;
+}
+
+#playerBox:fullscreen #playerControls,
+#playerBox:-webkit-full-screen #playerControls {
+  position:absolute !important;
+  bottom:0 !important;
+  left:0 !important;
+  right:0 !important;
+  z-index:30 !important;
+}
+
+#playerBox.player-is-fullscreen #playerFullscreen {
+  display:none !important;
+}
+
+@keyframes playerLandscapeIn {
+  from { opacity:.55; transform:scale(.96); }
+  to { opacity:1; transform:scale(1); }
+}
+
+html.player-page-locked,
+html.player-page-locked body {
+  overflow:auto !important;
+  touch-action:auto !important;
+}
+
+/* TEK OYNATICI DÜZENİ: SABİT + YOUTUBE MOBİL */
+#playerBox:not(.is-playing) {
+  display: none !important;
+}
+
+#playerBox.is-playing {
+  position: sticky !important;
+  top: 0 !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 0 12px !important;
+  z-index: 99999 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border-radius: 0 0 8px 8px !important;
+  transform: none !important;
+}
+
+#playerBox.is-playing video {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  background: #000 !important;
+}
+
+#playerBox.is-playing .player-title {
+  display: flex !important;
+  position: relative !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 3px 9px !important;
+  align-items: center !important;
+  background: #101010 !important;
+  z-index: 3 !important;
+}
+
+#playerBox.is-playing .player-title strong {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+#playerBox.is-playing #playerControls {
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 56.25vw !important;
+  max-height: calc(100% - 34px) !important;
+  z-index: 10 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  transition: opacity .22s ease !important;
+}
+
+#playerBox.is-playing.controls-hidden #playerControls {
+  opacity: 0 !important;
+}
+
+#playerBox.is-playing #playerControls button,
+#playerBox.is-playing #playerControls input {
+  pointer-events: auto !important;
+}
+
+#playerBox.is-playing .yt-center-control {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+}
+
+#playerBox.is-playing #togglePlayback {
+  width: 54px !important;
+  height: 54px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: rgba(0,0,0,.55) !important;
+  font-size: 25px !important;
+  pointer-events: auto !important;
+}
+
+#playerBox.is-playing .yt-bottom-controls {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 22px 9px 7px !important;
+  color: #fff !important;
+  background: linear-gradient(transparent,rgba(0,0,0,.88)) !important;
+  pointer-events: auto !important;
+}
+
+#playerBox.is-playing .yt-bottom-controls span {
+  color: #fff !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+}
+
+#playerBox.is-playing #seekBar {
+  flex: 1 1 auto !important;
+  min-width: 20px !important;
+  height: 3px !important;
+  margin: 0 !important;
+  accent-color: #f00 !important;
+  cursor: pointer !important;
+}
+
+#playerBox.is-playing #playerFullscreen {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 5px !important;
+  border: 0 !important;
+  color: #fff !important;
+  background: transparent !important;
+}
+
+#playerBox.is-playing #playerFullscreen svg,
+#playerBox.is-playing .player-fullscreen-back svg {
+  width: 22px !important;
+  height: 22px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+#playerBox.is-playing .player-seek-choices,
+#playerBox.is-playing #seekBack,
+#playerBox.is-playing #seekForward {
+  display: none !important;
+}
+
+#playerBox.is-playing .yt-seek-feedback {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%,-50%) !important;
+  color: #fff !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  padding: 12px 18px !important;
+  border-radius: 28px !important;
+  background: rgba(0,0,0,.65) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .12s ease !important;
+}
+
+#playerBox.is-playing .yt-seek-feedback.visible {
+  opacity: 1 !important;
+}
+
+#playerBox.is-playing .player-fullscreen-back {
+  display: none !important;
+}
+
+#playerBox.player-is-fullscreen .player-fullscreen-back {
+  display: inline-flex !important;
+}
+
+#playerBox.player-is-fullscreen #closePlayer,
+#playerBox.player-is-fullscreen #playerFullscreen {
+  display: none !important;
+}
+
+#playerBox:fullscreen,
+#playerBox:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  background: #000 !important;
+  z-index: 2147483647 !important;
+}
+
+#playerBox:fullscreen video,
+#playerBox:-webkit-full-screen video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+}
+
+#playerBox:fullscreen #playerControls,
+#playerBox:-webkit-full-screen #playerControls {
+  position: absolute !important;
+  inset: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+
+#playerBox:fullscreen .player-title,
+#playerBox:-webkit-full-screen .player-title {
+  position: absolute !important;
+  top: env(safe-area-inset-top,0px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 30 !important;
+  background: linear-gradient(#000b,transparent) !important;
+}
+
+#playerBox:fullscreen .yt-bottom-controls,
+#playerBox:-webkit-full-screen .yt-bottom-controls {
+  padding-bottom: max(12px,env(safe-area-inset-bottom)) !important;
+}
+
+html.player-page-locked,
+html.player-page-locked body {
+  overflow: auto !important;
+  touch-action: auto !important;
+}
+
+
+
+/* FINAL PLAYER FIX - YOUTUBE MOBILE */
+
+/* Sticky davranışını bozan yatay taşma kapsayıcılarını düzelt. */
+html,
+body {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* Oynatıcı kapalıyken DOM görünümünde yer kaplamasın. */
+#playerBox:not(.is-playing) {
+  display: none !important;
+}
+
+/* Liste kaydırılırken oynatıcı ekranın üstünde kalsın. */
+#playerBox.is-playing {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  inset: 0 0 auto 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  z-index: 99999 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border: 0 !important;
+  border-radius: 0 0 8px 8px !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.45) !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Başlık. */
+#playerBox.is-playing .player-title {
+  display: flex !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 2px 9px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #101010 !important;
+  z-index: 5 !important;
+}
+
+#playerBox.is-playing .player-title strong {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  color: #fff !important;
+  font-size: 12px !important;
+}
+
+#playerBox.is-playing .close-button {
+  display: inline-flex !important;
+  position: static !important;
+  width: 32px !important;
+  height: 30px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 0 !important;
+}
+
+#playerBox.is-playing .close-button::after {
+  content: "✕";
+  font-size: 18px;
+}
+
+/* Normal görünümde video 16:9. */
+#playerBox.is-playing video {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  background: #000 !important;
+  z-index: 1 !important;
+}
+
+/* Kontrol katmanı yalnızca video alanını kaplar. */
+#playerBox.is-playing #playerControls {
+  display: block !important;
+  position: absolute !important;
+  top: 34px !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+  transition: opacity .2s ease !important;
+}
+
+/* Oynatma/durdurma düğmesi tam ortada. */
+#playerBox.is-playing .yt-center-control {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+}
+
+#playerBox.is-playing #togglePlayback {
+  display: flex !important;
+  width: 54px !important;
+  height: 54px !important;
+  min-width: 54px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #fff !important;
+  background: rgba(0,0,0,.58) !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 50% !important;
+  font-size: 25px !important;
+  pointer-events: auto !important;
+}
+
+/* Alt zaman çizgisi ve sağ alt tam ekran düğmesi. */
+#playerBox.is-playing .yt-bottom-controls {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  display: flex !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  padding: 20px 8px 5px !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: #fff !important;
+  background: linear-gradient(transparent, rgba(0,0,0,.88)) !important;
+  pointer-events: auto !important;
+}
+
+#playerBox.is-playing .yt-bottom-controls span {
+  flex: 0 0 auto !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Kırmızı değil, altın renkli ince zaman çizgisi. */
+#playerBox.is-playing #seekBar {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 20px !important;
+  height: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  accent-color: var(--gold-light) !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: rgba(255,255,255,.42) !important;
+  border-radius: 5px !important;
+}
+
+#playerBox.is-playing #seekBar::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 11px !important;
+  height: 11px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--gold-light) !important;
+}
+
+#playerBox.is-playing #seekBar::-moz-range-thumb {
+  width: 11px !important;
+  height: 11px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--gold-light) !important;
+}
+
+/* Tam ekran düğmesi oynatıcının sağ altına gömülü. */
+#playerBox.is-playing #playerFullscreen {
+  display: flex !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 5px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #fff !important;
+  background: transparent !important;
+  border: 0 !important;
+  pointer-events: auto !important;
+}
+
+#playerBox.is-playing #playerFullscreen svg,
+#playerBox.is-playing .player-fullscreen-back svg {
+  width: 23px !important;
+  height: 23px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* İleri ve geri animasyonları ayrı alanlarda gösterilir. */
+#playerBox.is-playing .yt-seek-feedback {
+  position: absolute !important;
+  top: 50% !important;
+  width: 92px !important;
+  height: 92px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px !important;
+  color: #fff !important;
+  background: rgba(0,0,0,.62) !important;
+  border-radius: 50% !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .15s ease, transform .15s ease !important;
+  transform: translateY(-50%) scale(.85) !important;
+}
+
+#playerBox.is-playing .yt-seek-left {
+  left: 12% !important;
+}
+
+#playerBox.is-playing .yt-seek-right {
+  left: auto !important;
+  right: 12% !important;
+  top: 50% !important;
+}
+
+#playerBox.is-playing .yt-seek-feedback.visible {
+  opacity: 1 !important;
+  transform: translateY(-50%) scale(1) !important;
+}
+
+/* Kontroller gizlenince başlık da kaybolur. */
+#playerBox.is-playing.controls-hidden #playerControls,
+#playerBox.is-playing.controls-hidden .player-title {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Kontroller görünürken yalnızca gerçek düğmeler dokunma alır. */
+#playerBox.is-playing #playerControls button,
+#playerBox.is-playing #playerControls input {
+  pointer-events: auto !important;
+}
+
+/* Tam ekran: yatay video, başlık üstte, kontroller altta. */
+#playerBox:fullscreen,
+#playerBox:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  z-index: 2147483647 !important;
+}
+
+#playerBox:fullscreen video,
+#playerBox:-webkit-full-screen video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+}
+
+#playerBox:fullscreen .player-title,
+#playerBox:-webkit-full-screen .player-title {
+  position: absolute !important;
+  top: env(safe-area-inset-top, 0px) !important;
+  right: 0 !important;
+  left: 0 !important;
+  z-index: 30 !important;
+  background: linear-gradient(#000b, transparent) !important;
+}
+
+#playerBox:fullscreen #playerControls,
+#playerBox:-webkit-full-screen #playerControls {
+  position: absolute !important;
+  inset: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+
+#playerBox:fullscreen .player-fullscreen-back,
+#playerBox:-webkit-full-screen .player-fullscreen-back {
+  display: inline-flex !important;
+}
+
+#playerBox:fullscreen #closePlayer,
+#playerBox:fullscreen #playerFullscreen,
+#playerBox:-webkit-full-screen #closePlayer,
+#playerBox:-webkit-full-screen #playerFullscreen {
+  display: none !important;
+}
+
+#playerBox:fullscreen .yt-bottom-controls,
+#playerBox:-webkit-full-screen .yt-bottom-controls {
+  padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+}
+
+/* Eski sayfa kilidi bu oynatıcıda kullanılmaz. */
+html.player-page-locked,
+html.player-page-locked body {
+  overflow: auto !important;
+  touch-action: auto !important;
+}
+
+
+
+/* 50 kartlık DOM sanallaştırma */
+.virtual-spacer {
+  flex: 0 0 auto;
+  min-width: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.virtual-grid-spacer {
+  grid-column: 1 / -1;
+  width: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.virtual-edge-loader {
+  flex: 0 0 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--gold-light);
+  font-size: 12px;
+}
+
+.virtual-spinner {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  border: 2px solid rgba(214,173,85,.22);
+  border-top-color: var(--gold-light);
+  border-radius: 50%;
+  animation: virtualSpin .75s linear infinite;
+}
+
+@keyframes virtualSpin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* Poster bulunamadığında kullanılan görünüm */
+.poster.poster-missing {
+  background: #292929 !important;
+  color: #e8e8e8 !important;
+}
+
+.poster-missing-label {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: #e5e5e5;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .2px;
+  pointer-events: none;
+}
+
+.poster.poster-missing .poster-missing-label {
+  display: block;
+}
+
+.poster-play-icon {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 25px;
+  text-shadow: 0 1px 5px #000, 0 0 8px #000;
+  pointer-events: none;
+}
+
+/* POSTER_ICON_VISIBILITY_FIX */
+.poster-play-icon {
+  display: none;
+}
+
+.poster.poster-missing .poster-missing-label {
+  display: block;
+  top: 40%;
+}
+
+.poster.poster-missing .poster-play-icon {
+  display: block;
+  top: 68%;
+}
+
+/* COMPACT-TOP-AREA-20261227 */
+/* Üst alanı belirgin biçimde daralt */
+.content-nav {
+  gap: 5px !important;
+  margin-bottom: 5px !important;
+}
+
+.content-nav button {
+  flex: 0 1 auto !important;
+  min-width: 88px !important;
+  min-height: 20px !important;
+  height: 20px !important;
+  padding: 1px 9px !important;
+  font-size: 10px !important;
+  line-height: 16px !important;
+  letter-spacing: .4px !important;
+  border-radius: 4px !important;
+}
+
+.section-head {
+  margin-bottom: 5px !important;
+  padding: 0 !important;
+}
+
+.eyebrow {
+  font-size: 8px !important;
+  letter-spacing: 1px !important;
+}
+
+h1 {
+  margin: 2px 0 !important;
+  font-size: 18px !important;
+  line-height: 1.15 !important;
+}
+
+.category-heading {
+  gap: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+.category-heading h1 {
+  font-size: 16px !important;
+  line-height: 1.15 !important;
+}
+
+.back-button {
+  padding: 4px 7px !important;
+  font-size: 9px !important;
+}
+
+.filters input {
+  padding: 6px 8px !important;
+  min-height: 28px !important;
+  font-size: 11px !important;
+}
+
+.shelf {
+  margin-bottom: 14px !important;
+}
+
+.shelf-heading {
+  margin-bottom: 5px !important;
+}
+
+.shelf-heading h2 {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+}
+
+.shelf-arrow {
+  font-size: 18px !important;
+}
+
+
+/* COMMON SEARCH / 50 CARD VIRTUAL WINDOW */
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+
+.top-controls .content-nav {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  margin: 0 !important;
+}
+
+.top-controls .content-nav button {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  width: auto;
+  height: 8px !important;
+  min-height: 8px !important;
+  padding: 0 5px !important;
+  font-size: 6px !important;
+  line-height: 7px !important;
+  letter-spacing: 0 !important;
+  border-radius: 2px !important;
+  white-space: nowrap;
+}
+
+.top-controls .filters {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.top-controls .filters input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  min-height: 28px !important;
+  padding: 4px 8px !important;
+  font-size: 11px;
+}
+
+#searchProgress {
+  display: none;
+  width: 100%;
+  height: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #292216;
+}
+
+#searchProgress.active {
+  display: block;
+}
+
+#searchProgress::after {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, #9c6c16, #ffe16a, #d6ad55);
+  box-shadow: 0 0 8px #e5b83d;
+  animation: searchProgressMove 1s ease-in-out infinite;
+}
+
+@keyframes searchProgressMove {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+#searchResults {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 9px;
+  width: 100%;
+}
+
+#searchResults .movie-card {
+  width: 100%;
+  min-width: 0;
+}
+
+#searchResults .search-group-heading,
+#searchResults .search-virtual-spacer,
+#searchResults .empty {
+  grid-column: 1 / -1;
+}
+
+#searchResults .search-group-heading {
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 9px 2px 2px;
+  border-bottom: 1px solid rgba(214,173,85,.25);
+}
+
+#searchResults .search-virtual-spacer {
+  width: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 380px) {
+  .top-controls { gap: 5px; }
+  .top-controls .content-nav { gap: 3px; }
+  .top-controls .content-nav button { padding: 0 4px !important; }
+  #searchResults { gap: 6px; }
+}
+
+
+/* TOP AREA COMPACT FIX - 18PX BUTTONS */
+.topbar {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  margin-bottom: 0 !important;
+  gap: 2px !important;
+}
+
+.topbar .topline {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  line-height: normal;
+}
+
+.topbar .topline > div {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.topbar .brand {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.15 !important;
+}
+
+.top-controls {
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  gap: 6px !important;
+  min-height: 28px !important;
+  align-items: center !important;
+}
+
+.top-controls .content-nav {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 4px !important;
+  align-items: center !important;
+}
+
+.top-controls .content-nav button {
+  height: 18px !important;
+  min-height: 18px !important;
+  padding: 1px 9px !important;
+  font-size: 10px !important;
+  line-height: 16px !important;
+  letter-spacing: .4px !important;
+  border-radius: 4px !important;
+}
+
+.top-controls .filters {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.top-controls .filters input {
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+}
+
+#searchProgress {
+  margin-top: 2px !important;
+  height: 2px !important;
+}
+
+@media (max-width: 380px) {
+  .top-controls { gap: 5px !important; }
+  .top-controls .content-nav { gap: 3px !important; }
+  .top-controls .content-nav button {
+    height: 18px !important;
+    min-height: 18px !important;
+    padding: 1px 7px !important;
+    font-size: 10px !important;
+  }
+}
+
+
+/* FINAL PLAYER POSITION OVERRIDE */
+html body #playerBox.is-playing {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  z-index: 2147483000 !important;
+  transform-origin: center top !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border-radius: 0 0 10px 10px !important;
+  box-sizing: border-box !important;
+}
+
+html body #playerBox.is-playing video {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 56.25vw !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+}
+
+
+/* YOUTUBE MOBILE - VERTICAL POSTER SHELVES */
+html body #playerBox.is-playing {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 0 14px !important;
+  z-index: 20 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border-radius: 0 0 10px 10px !important;
+  box-sizing: border-box !important;
+  transform-origin: center top !important;
+}
+
+html body #playerBox.is-playing video {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 56.25vw !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+}
+
+/* YOUTUBE STYLE - RAF VE POSTER YERLEŞME ANİMASYONU */
+#shelves > .shelf,
+#seriesItems > .shelf {
+  animation: catalogEnter 1.3s ease-in-out both !important;
+}
+
+
+/* SON DÜZEN: OYNATICI EKRANA SABİT, RAF LİSTESİ SERBEST */
+html body #playerBox.is-playing {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 2147483000 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  border: 0 !important;
+  border-radius: 0 0 8px 8px !important;
+  transform: none !important;
+}
+
+html body #playerBox.is-playing video {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 56.25vw !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+}
+
+/* OYNATMA BAŞARISIZ: OYNATICI AÇIK KALIR */
+html body #playerBox.is-playing.playback-failed {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  z-index: 2147483000 !important;
+  background: #000 !important;
+}
+
+html body #playerBox.playback-failed video {
+  display: none !important;
+}
+
+html body #playerBox.playback-failed #playerPrompt {
+  display: flex !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 10 !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 24px !important;
+  background: #080808 !important;
+  color: #fff !important;
+  text-align: center !important;
+}
+
+html body #playerBox.playback-failed .prompt-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 48px !important;
+  height: 48px !important;
+  border: 2px solid currentColor !important;
+  border-radius: 50% !important;
+  font-size: 28px !important;
+}
+
+html body #playerBox.playback-failed .prompt-text {
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+
+html body #playerBox.playback-failed .prompt-subtitle {
+  color: #ddd !important;
+  font-size: 14px !important;
+}
+
+html body #playerBox.playback-failed .player-title {
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+html body #playerBox.playback-failed #closePlayer {
+  display: inline-flex !important;
+  pointer-events: auto !important;
+}
+
+
+/* İLK YAYIN AÇILIŞ LOGOSU: 5 saniye */
+#playerBox .playback-intro-logo {
+  display: none;
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 57%;
+  width: min(28vw, 110px);
+  height: min(28vw, 110px);
+  object-fit: contain;
+  transform: translate(-50%, -50%) scale(.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#playerBox .playback-intro-logo.intro-active {
+  display: block;
+  animation: playbackLogoIntro 5s ease-in-out forwards;
+}
+
+@keyframes playbackLogoIntro {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.65);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.65);
+  }
+}
+
+/* BUFFER LOADING: yalnızca yayın başladıktan sonra */
+#playerBox .playback-buffer-loader {
+  display: none;
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#playerBox .playback-buffer-loader span {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border: 4px solid rgba(255, 193, 7, .22);
+  border-top-color: #ffc107;
+  border-right-color: #ffc107;
+  border-radius: 50%;
+  animation: playbackBufferSpin .8s linear infinite;
+}
+
+#playerBox.playback-buffering .playback-buffer-loader {
+  display: flex;
+}
+
+@keyframes playbackBufferSpin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ORTAK YERLEŞME ANİMASYONU: 1.3 SANİYE */
+#shelves > .shelf,
+#seriesItems > .shelf {
+  animation-duration: 1.3s !important;
+  animation-timing-function: cubic-bezier(.22,.75,.25,1) !important;
+}
+
+#playerBox.is-playing {
+  will-change: opacity, transform, filter;
+  transform-origin: center top !important;
+}
+
+#shelves .movie-card,
+#seriesItems .movie-card,
+#categoryItems .movie-card,
+#searchResults .movie-card {
+  transition:
+    transform 1.3s cubic-bezier(.22,.75,.25,1),
+    opacity 1.3s ease,
+    filter 1.3s ease !important;
+}
+
+/* HATA EKRANINDA OYNATICI VE BAŞLIK KORUNUR */
+#playerBox.playback-failed {
+  display: block !important;
+}
+
+#playerBox.playback-failed .player-title {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#playerBox.playback-failed #playingName,
+#playerBox.playback-failed #closePlayer {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#playerBox.playback-failed #playerPrompt {
+  animation: failureMessageEnter 1.3s cubic-bezier(.22,.75,.25,1) both;
+}
+
+@keyframes failureMessageEnter {
+  0% { opacity: 0; transform: translateY(22px) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* PERFORMANCE FIX: gereksiz poster animasyonu ve kart filtre yükünü azalt */
+.skeleton-poster::after,
+.poster.poster-loading::after {
+  animation: none !important;
+}
+
+#shelves .movie-card,
+#seriesItems .movie-card,
+#categoryItems .movie-card,
+#searchResults .movie-card {
+  transition:
+    transform 1.3s cubic-bezier(.22,.75,.25,1),
+    opacity 1.3s ease !important;
+}
+
+
+
+/* Oynatma hatasında pencere kapanmaz; kullanıcı aynı içeriği yeniden deneyebilir. */
+#playerBox.is-playing { position: fixed !important; }
+.playback-error-overlay {
+  position: absolute;
+  z-index: 10020;
+  inset: 44px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px;
+  text-align: center;
+  background: rgba(0,0,0,.94);
+  color: #fff;
+}
+.playback-error-overlay strong {
+  color: #f0d48b;
+  font-size: 15px;
+  letter-spacing: .08em;
+}
+.playback-error-overlay span {
+  max-width: 92%;
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.playback-error-overlay button {
+  min-height: 42px;
+  padding: 0 24px;
+  border: 1px solid #f0d48b;
+  border-radius: 6px;
+  background: #d6ad55;
+  color: #090909;
+  font-weight: 800;
+}
