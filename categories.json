@@ -1,0 +1,220 @@
+{
+  "js": [
+    {
+      "id": "*",
+      "title": "All",
+      "alias": "*",
+      "censored": 0
+    },
+    {
+      "id": "1000678",
+      "title": "TR - Günlük Diziler",
+      "alias": "TR - Günlük Diziler",
+      "censored": 0
+    },
+    {
+      "id": "1000858",
+      "title": "TR - Günlük Programlar",
+      "alias": "TR - Günlük Programlar",
+      "censored": 0
+    },
+    {
+      "id": "1000089",
+      "title": "TR - Yerli / Netflix",
+      "alias": "TR - Yerli / Netflix",
+      "censored": 0
+    },
+    {
+      "id": "99000",
+      "title": "TR - Yabanci / Dublaj",
+      "alias": "TR - Yabanci / Dublaj",
+      "censored": 0
+    },
+    {
+      "id": "1000796",
+      "title": "TR - Exxen",
+      "alias": "TR - Exxen",
+      "censored": 0
+    },
+    {
+      "id": "1000808",
+      "title": "TR - Disney+ / Mubi",
+      "alias": "TR - Disney+ / Mubi",
+      "censored": 0
+    },
+    {
+      "id": "1000821",
+      "title": "TR - BeIN TOD / Gain",
+      "alias": "TR - BeIN TOD / Gain",
+      "censored": 0
+    },
+    {
+      "id": "1000687",
+      "title": "TR - Korku/Gerilim",
+      "alias": "TR - Korku/Gerilim",
+      "censored": 0
+    },
+    {
+      "id": "1000734",
+      "title": "TR - Komedi",
+      "alias": "TR - Komedi",
+      "censored": 0
+    },
+    {
+      "id": "1000527",
+      "title": "TR - Kemal Sunal",
+      "alias": "TR - Kemal Sunal",
+      "censored": 0
+    },
+    {
+      "id": "1000686",
+      "title": "TR - Yesilcam",
+      "alias": "TR - Yesilcam",
+      "censored": 0
+    },
+    {
+      "id": "1000001",
+      "title": "TR - Çocuk/Animasyon",
+      "alias": "TR - Çocuk/Animasyon",
+      "censored": 0
+    },
+    {
+      "id": "1000000",
+      "title": "TR - TABii orijinal / Belgesel",
+      "alias": "TR - TABii orijinal / Belgesel",
+      "censored": 0
+    },
+    {
+      "id": "1000847",
+      "title": "TR - Dini",
+      "alias": "TR - Dini",
+      "censored": 0
+    },
+    {
+      "id": "1000830",
+      "title": "NL - Pathé Thuis",
+      "alias": "NL - Pathé Thuis",
+      "censored": 0
+    },
+    {
+      "id": "1000824",
+      "title": "NL - Amazon Prime",
+      "alias": "NL - Amazon Prime",
+      "censored": 0
+    },
+    {
+      "id": "1000825",
+      "title": "NL - Netflix",
+      "alias": "NL - Netflix",
+      "censored": 0
+    },
+    {
+      "id": "1000827",
+      "title": "NL - HBO Max",
+      "alias": "NL - HBO Max",
+      "censored": 0
+    },
+    {
+      "id": "99010",
+      "title": "NL - Films",
+      "alias": "NL - Films",
+      "censored": 0
+    },
+    {
+      "id": "1000933",
+      "title": "DE - Weihnachtsfilme",
+      "alias": "DE - Weihnachtsfilme",
+      "censored": 0
+    },
+    {
+      "id": "1000710",
+      "title": "DE - Filme 2024",
+      "alias": "DE - Filme 2024",
+      "censored": 0
+    },
+    {
+      "id": "1000868",
+      "title": "DE - Filme 1940 - 1990",
+      "alias": "DE - Filme 1940 - 1990",
+      "censored": 0
+    },
+    {
+      "id": "99020",
+      "title": "DE - Filme",
+      "alias": "DE - Filme",
+      "censored": 0
+    },
+    {
+      "id": "1000890",
+      "title": "DE - Filmklassiker",
+      "alias": "DE - Filmklassiker",
+      "censored": 0
+    },
+    {
+      "id": "1000888",
+      "title": "DE - Apple TV",
+      "alias": "DE - Apple TV",
+      "censored": 0
+    },
+    {
+      "id": "1000886",
+      "title": "DE - Netflix",
+      "alias": "DE - Netflix",
+      "censored": 0
+    },
+    {
+      "id": "1000926",
+      "title": "DE - Disney+",
+      "alias": "DE - Disney+",
+      "censored": 0
+    },
+    {
+      "id": "1000887",
+      "title": "DE - Amazon Prime",
+      "alias": "DE - Amazon Prime",
+      "censored": 0
+    },
+    {
+      "id": "1000276",
+      "title": "DE - Kinder/Animation",
+      "alias": "DE - Kinder/Animation",
+      "censored": 0
+    },
+    {
+      "id": "1000701",
+      "title": "DE - Disney Filme",
+      "alias": "DE - Disney Filme",
+      "censored": 0
+    },
+    {
+      "id": "1000698",
+      "title": "DE - Dokumentarfilm",
+      "alias": "DE - Dokumentarfilm",
+      "censored": 0
+    },
+    {
+      "id": "1000889",
+      "title": "DE - Kino",
+      "alias": "DE - Kino",
+      "censored": 0
+    },
+    {
+      "id": "1000269",
+      "title": "UK - Movies",
+      "alias": "UK - Movies",
+      "censored": 0
+    },
+    {
+      "id": "1000270",
+      "title": "UK - Kids Movies",
+      "alias": "UK - Kids Movies",
+      "censored": 0
+    },
+    {
+      "id": "1000670",
+      "title": "IT - Film",
+      "alias": "IT - Film",
+      "censored": 0
+    }
+  ]
+}

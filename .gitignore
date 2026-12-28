@@ -1,0 +1,6 @@
+handshake.json
+profile.json
+random_link.json
+__pycache__/
+*.pyc
+.git/
